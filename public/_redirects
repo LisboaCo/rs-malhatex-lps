@@ -1,8 +1,8 @@
-# Redirecionamento da raiz para a LP principal
-/          /atacado     302
+# Redirecionamentos estáticos (máxima performance)
+/          /atacado          302
+/lp        /atacado          301
+/toalhas   /atacado#toalhas  302
+/tecidos   /atacado#tecidos  302
 
-# Compatibilidade com o padrão anterior de rotas
-/lp/:slug  /:slug       301
-/lp        /atacado     301
-/toalhas   /atacado#toalhas 302
-/tecidos   /atacado#tecidos 302
+# Redirecionamento dinâmico com placeholder
+/lp/:slug  /:slug            301

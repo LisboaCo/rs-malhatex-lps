@@ -1,6 +1,6 @@
 name = "rs-malhatex-lps"
 pages_build_output_dir = "public"
-compatibility_date = "2026-10-01"
+compatibility_date = "2026-05-01"
 
 # Banco de backup dos leads no Cloudflare D1.
 # Crie com: npx wrangler d1 create rs-malhatex-leads
