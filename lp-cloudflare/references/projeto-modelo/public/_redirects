@@ -1,0 +1,5 @@
+# Compatibilidade com o padrão antigo (/lp/<slug>)
+/lp/:slug  /:slug  301
+
+# Caminhos antigos que mudaram de nome (um por linha):
+# /pagina-antiga  /pagina-nova  301

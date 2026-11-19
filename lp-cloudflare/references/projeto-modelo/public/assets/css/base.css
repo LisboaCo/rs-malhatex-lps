@@ -1,0 +1,89 @@
+/* Base das LPs do cliente. Troque os tokens pelo design system do cliente (config / Figma). */
+:root {
+  --cor-fundo: #f7f8fa;
+  --cor-texto: #111827;
+  --cor-texto-suave: #4b5563;
+  --cor-primaria: #0b5fff;      /* CTA: texto branco com contraste >= 4,5:1 */
+  --cor-primaria-escura: #0847c2;
+  --cor-superficie: #ffffff;
+  --cor-borda: #dfe3ea;
+  --cor-erro: #b42318;
+  --fonte: "<Fonte>", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --raio: 8px;
+  --espaco: clamp(48px, 8vw, 96px);
+  --largura: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--fonte); color: var(--cor-texto); background: var(--cor-fundo); line-height: 1.55; font-size: 1.0625rem; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+a { color: var(--cor-primaria-escura); }
+
+.container { width: min(100% - 32px, var(--largura)); margin-inline: auto; }
+.section { padding-block: var(--espaco); }
+.section-alt { background: var(--cor-superficie); }
+
+/* Acessibilidade */
+.skip-link { position: absolute; left: -9999px; top: 8px; background: var(--cor-texto); color: #fff; padding: 8px 12px; border-radius: var(--raio); z-index: 100; }
+.skip-link:focus { left: 8px; }
+:focus-visible { outline: 3px solid var(--cor-primaria); outline-offset: 2px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+[hidden] { display: none !important; }
+
+/* Header */
+.site-header { padding-block: 16px; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+/* Botões: alvo de toque >= 44px */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: var(--raio); font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 1rem; }
+.btn-primary { background: var(--cor-primaria); color: #fff; }
+.btn-primary:hover { background: var(--cor-primaria-escura); }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+/* Hero */
+.hero { position: relative; color: #fff; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.35)); z-index: -1; }
+.hero-grid { display: grid; gap: 32px; padding-block: 48px; }
+.hero .lead { font-size: 1.2rem; color: #e5e7eb; }
+.hero-points { padding-left: 1.2em; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.15fr .85fr; align-items: center; } }
+
+/* Formulário */
+.card { background: var(--cor-superficie); color: var(--cor-texto); border-radius: var(--raio); padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.form-title { font-size: 1.3rem; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label { font-weight: 600; font-size: .95rem; }
+.field input { min-height: 48px; padding: 0 12px; border: 1px solid var(--cor-borda); border-radius: var(--raio); font: inherit; }
+.field.check { grid-template-columns: auto 1fr; align-items: start; gap: 10px; }
+.field.check input { min-height: 24px; width: 24px; }
+.form-msg { min-height: 1.5em; margin-top: 10px; font-size: .95rem; }
+.form-msg.is-error { color: var(--cor-erro); }
+
+/* Passos, FAQ, CTA final */
+.steps { display: grid; gap: 24px; padding: 0; list-style: none; }
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+details { border-bottom: 1px solid var(--cor-borda); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.cta-final { text-align: center; }
+
+/* CTA fixo só no celular */
+.sticky-cta { display: none; }
+@media (max-width: 767px) {
+  .sticky-cta { display: flex; position: fixed; left: 16px; right: 16px; bottom: 16px; min-height: 52px; align-items: center; justify-content: center; background: var(--cor-primaria); color: #fff; font-weight: 700; border-radius: var(--raio); text-decoration: none; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  body { padding-bottom: 84px; }
+}
+
+.site-footer { padding-block: 32px; font-size: .9rem; color: var(--cor-texto-suave); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

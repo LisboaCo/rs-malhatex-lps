@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /obrigado/
+Disallow: /api/
+
+Sitemap: https://lp.<cliente>.com.br/sitemap.xml

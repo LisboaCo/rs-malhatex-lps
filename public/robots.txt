@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /obrigado/
+Disallow: /brandbook/
+Disallow: /api/
+
+Sitemap: https://lp.rsmalhatex.com.br/sitemap.xml

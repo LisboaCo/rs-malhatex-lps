@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- Modelo de LP. Copie para public/<slug>/index.html e troque todos os <marcadores>.
+     Fica FORA de public/ de propósito: o modelo não vai para o ar. -->
+<html lang="pt-BR" data-lp="<lp_id>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO (obrigatório) -->
+  <title><Título até ~60 caracteres></title>
+  <meta name="description" content="<Descrição até ~155 caracteres>">
+  <link rel="canonical" href="https://lp.<cliente>.com.br/<slug>">
+
+  <!-- Open Graph / redes (obrigatório) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<Título>">
+  <meta property="og:description" content="<Descrição>">
+  <meta property="og:url" content="https://lp.<cliente>.com.br/<slug>">
+  <meta property="og:image" content="https://lp.<cliente>.com.br/assets/img/<slug>/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Velocidade: fontes e imagem do hero primeiro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=<Fonte>:wght@400;600;700&display=swap">
+  <link rel="preload" as="image" href="/assets/img/<slug>/hero-mobile.webp" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="/assets/img/<slug>/hero.webp" media="(min-width: 768px)">
+
+  <!-- CSS crítico da primeira dobra (curto) + CSS compartilhado -->
+  <style>
+    .hero{min-height:80vh;display:grid;align-items:center}
+  </style>
+  <link rel="stylesheet" href="/assets/css/base.css?v=1">
+
+  <!-- GTM do cliente (ID no pos-reuniao.config.md) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','<GTM-XXXXXXX>');</script>
+
+  <!-- Dados estruturados quando fizer sentido -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"<Cliente>","url":"https://<site do cliente>"}
+  </script>
+
+  <!-- Tracking padrão (obrigatório) e formulário -->
+  <script src="/assets/js/tracking.js?v=1" defer></script>
+  <script src="/assets/js/lead-form.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <img src="/assets/img/logo.svg" alt="<Cliente>" width="160" height="40">
+      <a class="btn btn-primary" href="#formulario" data-cta="header">Quero <ação></a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. HERO: headline (o único h1) + subtítulo + formulário -->
+    <section class="hero">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/assets/img/<slug>/hero-mobile.webp" width="750" height="1000">
+        <img class="hero-bg" src="/assets/img/<slug>/hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
+      </picture>
+      <div class="container hero-grid">
+        <div>
+          <h1><Headline principal></h1>
+          <p class="lead"><Subtítulo: o que a pessoa ganha></p>
+          <ul class="hero-points">
+            <li><Benefício 1></li>
+            <li><Benefício 2></li>
+            <li><Benefício 3></li>
+          </ul>
+        </div>
+
+        <form id="formulario" class="card form" data-lead-form="<lp_id>" data-success="/obrigado/<slug>/" novalidate>
+          <h2 class="form-title"><Título do formulário></h2>
+
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">E-mail corporativo</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+
+          <!-- Campo isca contra robôs: invisível para pessoas e leitores de tela -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Não preencha</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field check">
+            <input id="consentimento" name="consentimento" type="checkbox" value="sim" required>
+            <label for="consentimento">Concordo com a <a href="<link da política de privacidade>" target="_blank" rel="noopener">Política de Privacidade</a>.</label>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" data-cta="form">Quero <ação></button>
+          <p class="form-msg" data-form-msg role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEMA -->
+    <section class="section">
+      <div class="container">
+        <h2><O problema que o público vive></h2>
+        <p><Texto curto></p>
+      </div>
+    </section>
+
+    <!-- 3. SOLUÇÃO / COMO FUNCIONA -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2><Como a <Cliente> resolve></h2>
+        <ol class="steps">
+          <li><h3><Passo 1></h3><p><Texto></p></li>
+          <li><h3><Passo 2></h3><p><Texto></p></li>
+          <li><h3><Passo 3></h3><p><Texto></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. PROVA (números com fonte, logos, depoimentos) -->
+    <section class="section">
+      <div class="container">
+        <h2><Quem já confia></h2>
+        <img src="/assets/img/<slug>/prova.webp" alt="<descrição da imagem>" width="1200" height="600" loading="lazy">
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Perguntas frequentes</h2>
+        <details><summary><Pergunta 1></summary><p><Resposta></p></details>
+        <details><summary><Pergunta 2></summary><p><Resposta></p></details>
+      </div>
+    </section>
+
+    <!-- 6. CTA FINAL -->
+    <section class="section cta-final">
+      <div class="container">
+        <h2><Chamada final></h2>
+        <a class="btn btn-primary" href="#formulario" data-cta="final">Quero <ação></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- CTA fixo no celular (LPs longas) -->
+  <a class="sticky-cta" href="#formulario" data-cta="sticky">Quero <ação></a>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <ano> <Cliente> · <a href="<link da política de privacidade>">Política de Privacidade</a></p>
+    </div>
+  </footer>
+</body>
+</html>

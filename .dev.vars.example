@@ -1,0 +1,4 @@
+# Exemplo de variáveis de ambiente para testes locais (Cloudflare Pages Functions)
+# Copie este arquivo para .dev.vars (este arquivo é ignorado no git)
+N8N_WEBHOOK_URL="https://seu-n8n.com/webhook/..."
+REENVIO_TOKEN="token-secreto-para-reenvio"

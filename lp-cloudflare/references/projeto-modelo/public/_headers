@@ -1,0 +1,27 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# CSS e JS: 1 dia. Ao mudar muito um arquivo compartilhado, troque o ?v= na tag da LP.
+/assets/css/*
+  Cache-Control: public, max-age=86400
+
+/assets/js/*
+  Cache-Control: public, max-age=86400
+
+# Imagens: 30 dias. Imagem nova = nome novo.
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+
+# Obrigado e home técnica fora do Google.
+/obrigado/*
+  X-Robots-Tag: noindex
+
+# Previews e o endereço pages.dev fora do Google (só o domínio próprio indexa).
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Uma entrada por LP de produção. Obrigado e previews não entram. -->
+  <url>
+    <loc>https://lp.<cliente>.com.br/<slug></loc>
+    <lastmod>AAAA-MM-DD</lastmod>
+  </url>
+</urlset>
