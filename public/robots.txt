@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /brandbook/
 
-Sitemap: https://lp.rsmalhatex.com.br/sitemap.xml
+Sitemap: https://rsmalhatex.com.br/sitemap.xml

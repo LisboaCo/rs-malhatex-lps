@@ -3,7 +3,7 @@
 Landing pages da **RS Malhatex** estruturadas no modelo **Click-to-WhatsApp** com Cloudflare Pages (padrão **Lisboa & CO / V4**).
 
 - **Número oficial de atendimento WhatsApp:** `+55 11 97507-3434` (`5511975073434`)
-- **Produção:** `https://lp.rsmalhatex.com.br` (branch `main`)
+- **Produção:** `https://rsmalhatex.com.br` (branch `main`)
 - **Preview:** `https://<branch>.rs-malhatex-lps.pages.dev` (automático a cada branch/PR, com `noindex`)
 - **Modelo:** 100% Click-to-WhatsApp (sem formulários, sem banco de dados, sem webhook central)
 
@@ -67,7 +67,7 @@ rs-textil/
 *(Não é necessário configurar variáveis de ambiente nem banco D1, pois todas as conversões ocorrem diretamente via Click-to-WhatsApp).*
 
 ### 2. Domínio Personalizado
-- Em **Custom domains**, adicione: `lp.rsmalhatex.com.br`
+- Em **Custom domains**, adicione: `rsmalhatex.com.br`
 
 ---
 
