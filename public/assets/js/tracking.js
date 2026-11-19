@@ -1,6 +1,9 @@
-/* Tracking padrão das LPs — obrigatório em toda página. Nunca remover.
-   Eventos no dataLayer (GTM): page_view, click_cta, form_submit.
-   Guarda UTMs, gclid e fbclid na sessão para irem junto com o lead. */
+/* Tracking padrão das LPs RS Malhatex — Click-to-WhatsApp.
+   Eventos no dataLayer (GTM / Meta Pixel / Google Ads):
+   - page_view
+   - click_cta
+   - click_whatsapp (evento prioritário de conversão)
+   Guarda UTMs, gclid e fbclid na sessão. */
 (function () {
   var w = window;
   w.dataLayer = w.dataLayer || [];
@@ -13,7 +16,7 @@
     try {
       if (v) sessionStorage.setItem('lp_' + k, v);
       else v = sessionStorage.getItem('lp_' + k);
-    } catch (e) { /* navegação privada: segue só com a URL */ }
+    } catch (e) { /* navegação privada */ }
     if (v) origem[k] = v;
   });
 
@@ -33,7 +36,19 @@
   w.LP.track('page_view', origem);
 
   document.addEventListener('click', function (e) {
-    var el = e.target.closest ? e.target.closest('[data-cta]') : null;
-    if (el) w.LP.track('click_cta', { cta: el.getAttribute('data-cta') || el.textContent.trim().slice(0, 60) });
+    var ctaEl = e.target.closest ? e.target.closest('[data-cta]') : null;
+    var waEl = e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+
+    if (ctaEl) {
+      var ctaName = ctaEl.getAttribute('data-cta') || ctaEl.textContent.trim().slice(0, 60);
+      w.LP.track('click_cta', { cta: ctaName });
+    }
+
+    if (waEl) {
+      w.LP.track('click_whatsapp', {
+        cta: waEl.getAttribute('data-cta') || 'whatsapp',
+        href: waEl.href
+      });
+    }
   });
 })();

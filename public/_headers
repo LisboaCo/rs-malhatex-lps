@@ -15,10 +15,7 @@
 /assets/img/*
   Cache-Control: public, max-age=2592000
 
-# Obrigado e Brandbook fora do Google
-/obrigado/*
-  X-Robots-Tag: noindex
-
+# Brandbook interno fora do Google
 /brandbook/*
   X-Robots-Tag: noindex
 

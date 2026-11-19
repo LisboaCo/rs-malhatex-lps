@@ -3,12 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Landing pages da RS Malhatex no Cloudflare Pages (padrão Lisboa & CO / V4)",
+  "description": "Landing pages da RS Malhatex no Cloudflare Pages (Click-to-WhatsApp)",
   "scripts": {
     "dev": "wrangler pages dev public",
-    "deploy": "wrangler pages deploy public --project-name rs-malhatex-lps",
-    "d1:local": "wrangler d1 execute rs-malhatex-leads --local --file=schema.sql",
-    "d1:remote": "wrangler d1 execute rs-malhatex-leads --remote --file=schema.sql"
+    "deploy": "wrangler pages deploy public --project-name rs-malhatex-lps"
   },
   "devDependencies": {
     "wrangler": "^4.85.0"

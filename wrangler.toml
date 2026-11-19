@@ -1,15 +1,3 @@
 name = "rs-malhatex-lps"
 pages_build_output_dir = "public"
 compatibility_date = "2026-05-01"
-
-# Banco de backup dos leads no Cloudflare D1.
-# Crie com: npx wrangler d1 create rs-malhatex-leads
-# Em seguida, substitua o database_id abaixo com o UUID retornado:
-[[d1_databases]]
-binding = "DB"
-database_name = "rs-malhatex-leads"
-database_id = "rs-malhatex-leads-placeholder"
-
-# Segredos do projeto (configurar via painel Cloudflare Pages ou via wrangler secret):
-# npx wrangler pages secret put N8N_WEBHOOK_URL --project-name rs-malhatex-lps
-# npx wrangler pages secret put REENVIO_TOKEN --project-name rs-malhatex-lps
