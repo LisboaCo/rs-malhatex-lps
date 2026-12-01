@@ -1,0 +1,328 @@
+/* ==========================================================================
+   RESPONSIVE — TABLET (max-width: 992px)
+   ========================================================================== */
+@media (max-width: 992px) {
+  /* Hero */
+  .hero-section {
+    min-height: auto;
+    padding: 5rem 0 4.5rem 0;
+  }
+  .hero-scroll-indicator {
+    bottom: 12px;
+  }
+  .hero-bg-visual {
+    width: 100%;
+    opacity: 0.3;
+  }
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .hero-floating-badges-wrap {
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .hero-floating-badge {
+    max-width: 100%;
+    flex: 1 1 200px;
+  }
+
+  /* Toalhas */
+  .towels-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .towels-content {
+    max-width: 720px;
+  }
+  .towels-mosaic {
+    width: 100%;
+    max-width: 720px;
+    height: 500px;
+    margin: 0 auto;
+  }
+
+  /* Dobra 03 */
+  .scale-colors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+/* Dobra 04 */
+  .why-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Footer */
+  .footer-content-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — MOBILE (max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+
+  /* --- HEADER --- */
+  .header-nav {
+    display: none;
+  }
+  .header-inner {
+    height: 64px;
+  }
+  .header-logo-img {
+    height: 36px;
+  }
+  .header-btn span {
+    display: none;
+  }
+  .header-btn {
+    padding: 0.55rem 0.8rem;
+    min-width: 40px;
+    justify-content: center;
+  }
+
+  /* --- HERO --- */
+  .hero-section {
+    padding: 4.5rem 0 5rem;
+    min-height: 100svh;
+  }
+  .hero-bg-visual {
+    width: 100%;
+    opacity: 0.2;
+  }
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .hero-tag {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.75rem;
+  }
+  .hero-headline {
+    font-size: clamp(1.9rem, 7.5vw, 2.6rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.4rem;
+  }
+  .hero-bullet-item {
+    font-size: 0.95rem;
+    gap: 0.7rem;
+  }
+  .hero-bullets {
+    gap: 0.9rem;
+    margin-bottom: 2rem;
+  }
+  .btn-whatsapp-hero {
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 1.1rem 1.5rem;
+    justify-content: center;
+  }
+  .hero-floating-badges-wrap {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding-left: 0;
+  }
+  .hero-floating-badge {
+    max-width: 100%;
+    flex: 1 1 calc(50% - 0.5rem);
+    border-right-width: 3px;
+  }
+  .hero-floating-badge h4 {
+    font-size: 0.85rem;
+  }
+  .hero-floating-badge p {
+    font-size: 0.72rem;
+  }
+  .hero-scroll-indicator {
+    display: none;
+  }
+
+  /* --- TAPE DIVIDER --- */
+  .tape-measure-divider {
+    margin: 2rem 0;
+  }
+
+  /* --- SECTION HEADER --- */
+  .section-header-center {
+    margin-bottom: 2rem;
+  }
+  .section-title-main {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+  .section-subtitle-main {
+    font-size: 0.9rem;
+  }
+  .section-spacing {
+    padding: 3.5rem 0;
+  }
+
+  /* --- DOBRA 02 — FABRIC CARDS --- */
+  .fabrics-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .fabric-card-header {
+    height: 160px;
+  }
+  .fabric-title {
+    font-size: 1.2rem;
+  }
+  .fabric-apps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fabric-card-body {
+    padding: 1.25rem;
+  }
+  .dobra02-cta-box {
+    padding: 2rem 1.25rem;
+    margin-top: 2rem;
+  }
+.btn-dobra02-cta {
+    width: 100%;
+    font-size: 0.88rem;
+    padding: 1rem 1.25rem;
+    justify-content: center;
+  }
+
+  /* --- TOALHAS NO ATACADO --- */
+  .towels-layout {
+    gap: 2.25rem;
+  }
+  .towels-title {
+    font-size: clamp(1.75rem, 7vw, 2.35rem);
+  }
+  .towels-audience-list {
+    grid-template-columns: 1fr;
+  }
+  .towels-mosaic {
+    height: 400px;
+    gap: 0.6rem;
+  }
+  .towels-mosaic::before {
+    inset: -7px;
+  }
+
+  /* --- DOBRA 03 — CORES E ALTA ESCALA --- */
+  .scale-colors-grid {
+    grid-template-columns: 1fr;
+  }
+  .scale-card-pillar {
+    padding: 1.5rem;
+  }
+.btn-dobra02-cta--fit {
+    width: 100% !important;
+  }
+
+  /* --- DOBRA 04 — POR QUE RS MALHATEX --- */
+  .why-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .why-card {
+    padding: 1.5rem;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .why-card-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+  }
+  .why-cta-center .btn-whatsapp-hero {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* --- CLOSING CTA --- */
+  .closing-cta-section {
+    padding: 4rem 0 3.5rem;
+  }
+  .closing-headline {
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    letter-spacing: -0.02em;
+    padding: 0 0.5rem;
+  }
+  .closing-sub {
+    font-size: 0.95rem;
+    padding: 0 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .closing-brand-label {
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+  }
+  .closing-cta-section .btn-whatsapp-hero {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.95rem;
+    padding: 1.1rem 1.5rem;
+  }
+/* --- FOOTER --- */
+  .footer-content-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .footer-bottom-bar {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  .lp-footer {
+    padding: 2.5rem 0 1.5rem;
+  }
+  .footer-logo {
+    height: 28px;
+  }
+
+  /* --- FLOATING BUTTON --- */
+  .whatsapp-floating-btn span {
+    display: none;
+  }
+  .whatsapp-floating-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    padding: 0;
+    justify-content: center;
+    bottom: 18px;
+    right: 18px;
+  }
+  .whatsapp-floating-btn i {
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — SMALL MOBILE (max-width: 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .hero-headline {
+    font-size: clamp(1.65rem, 8vw, 2.1rem);
+  }
+  .hero-floating-badge {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+.fabric-apps-grid {
+    grid-template-columns: 1fr;
+  }
+  .closing-headline {
+    font-size: clamp(1.6rem, 8vw, 2rem);
+  }
+  .why-card {
+    flex-direction: column;
+  }
+  .section-pretitle {
+    font-size: 0.72rem;
+  }
+}
